@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "buriganga",
+  "front_man": "river_voice",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

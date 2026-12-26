@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-water="starved"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buriganga: ask the river first</title>
+<meta name="description" content="The Buriganga river in Dhaka is a legal person. This is its agentic website: people and AI agents can ask it before they pour anything in, and it answers only from its published record.">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="assistant.css">
+<script type="module" src="js/app.js"></script><script type="module" src="site.js"></script></head>
+<body>
+<header class="river">
+  <div class="sky">
+    <p class="who"><span lang="bn">বুড়িগঙ্গা</span> Buriganga, Dhaka</p>
+    <h1>I am a river. A court called me a person. Ask me before you pour.</h1>
+    <p class="honest">A river cannot type. This site speaks from its published measurements and court record, and says so when the record is empty.</p>
+  </div>
+  <div class="water">
+    <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C120 8 210 10 330 30S560 58 700 34 960 6 1200 32V60H0Z"/></svg>
+    <svg class="boat" viewBox="0 0 220 70" aria-hidden="true"><path d="M6 34c40 22 168 22 208-8-14 32-44 40-104 40S22 58 6 34Z"/><path d="M78 40c4-24 58-26 66-3-22 6-46 7-66 3Z"/><path d="M176 30V4M176 4l22 44" fill="none"/></svg>
+    <div class="depth">
+      <p class="number"><span id="o2">0.1</span> <small id="o2-unit">mg of oxygen in a litre</small></p>
+      <p id="o2-text" role="status"></p>
+      <div id="months" class="months" role="group" aria-label="Choose a month"></div>
+      <p class="key"><i class="starved"></i> too little for fish <i class="breathing"></i> enough for fish <i class="unknown"></i> no dated reading here</p>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="ask" aria-labelledby="ask-h">
+    <div><h2 id="ask-h">Planning to let waste water in?</h2>
+      <p>Tell me how much, how dirty, and when. The answer comes from fixed rules and my record, not from AI, so the same plan always gets the same answer.</p></div>
+    <form id="plan">
+      <label>Litres a day <input name="litres" type="number" min="1" step="any" inputmode="decimal" placeholder="400000"></label>
+      <label>BOD of the waste water, mg per litre <input name="bod" type="number" min="0" step="any" inputmode="decimal" placeholder="45"></label>
+      <fieldset><legend>Months <button type="button" id="all-year" class="plain">All year</button></legend><div id="plan-months"></div></fieldset>
+      <button class="go">Ask the river</button>
+    </form>
+    <div id="answer" role="status" hidden></div>
+    <div id="letter-box" hidden><label>Draft letter to the guardian. Nothing has been sent.<textarea id="letter" rows="14"></textarea></label></div>
+  </section>
+  <section aria-labelledby="rec-h"><h2 id="rec-h">My record</h2>
+    <p>Dissolved oxygen readings that a public source gives with a month. Sources checked on 27 December 2026.</p>
+    <div class="scroll"><table><thead><tr><th>When</th><th>Where</th><th>Oxygen, mg/L</th><th>Measured by</th></tr></thead><tbody id="readings"></tbody></table></div>
+    <div id="undated"></div></section>
+  <section aria-labelledby="st-h"><h2 id="st-h">My standing</h2><ol id="points" class="points"></ol>
+    <p>My guardian is the National River Conservation Commission. This is not legal advice.</p></section>
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Talk to the river</h2>
+    <p>Ask about my water, my rights or your plan, in any language. Other websites' agents can ask me too, at the address below.</p>
+    <p class="addr"><code id="address"></code></p>
+    <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below. My letters are drafts: nothing is ever sent from here.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+  </section>
+  <section aria-labelledby="yours-h"><h2 id="yours-h">Give your river a voice</h2>
+    <p>Every fact on this site is in one file. Replace it with your river's readings, rules and court record, and you have an agentic website that any other agent can ask. <a href="https://github.com/shanto070/nodi">The code and the steps are on GitHub.</a></p></section>
+</main>
+<footer><p>Made in Dhaka by Md. Shahariyar Kabir Shanto for the Open Agentic Web Challenge, with help from Claude, an AI assistant. Independent: not run by the Commission or any government office.</p></footer>
+</body></html>
