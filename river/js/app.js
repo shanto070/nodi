@@ -22,8 +22,12 @@ export class App {
     $("#plan").addEventListener("submit", (e) => { e.preventDefault(); this.askPlan(this.readForm()); $("#answer").scrollIntoView({ block: "nearest" }); });
     $("#all-year").addEventListener("click", () => { boxes.querySelectorAll("input").forEach((b) => { b.checked = true; }); });
     // Another site can link to a plan: #plan=litres,bod,1.2.3
-    const m = location.hash.match(/^#plan=([\d.]+),([\d.]+),([\d.]+)$/);
-    if (m) this.askPlan({ litres_per_day: Number(m[1]), bod_mg_per_litre: Number(m[2]), months: m[3].split(".").map(Number) });
+    const fromLink = () => {
+      const m = location.hash.match(/^#plan=([\d.]+),([\d.]+),([\d.]+)$/); if (!m) return;
+      this.askPlan({ litres_per_day: Number(m[1]), bod_mg_per_litre: Number(m[2]), months: m[3].split(".").map(Number) });
+      requestAnimationFrame(() => $("#answer").scrollIntoView({ block: "center" }));
+    };
+    addEventListener("hashchange", fromLink); fromLink();
   }
 
   readForm() {
