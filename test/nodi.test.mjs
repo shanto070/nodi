@@ -30,3 +30,5 @@ test("an answer about another plan is refused, and a change drops the answer", (
 test("an objection stays on the filed plan", () => {
   const d = new Desk(); d.attach({ ...river.answer(d.plan), summary: "no oxygen" }); assert.equal(d.file(d.version - 1).ok, false); assert.equal(d.file(d.version).filed.river_answer.verdict, "object"); });
 test("all year is mostly unmeasured, and the site says so", () => assert.equal(river.recordFor().months_with_no_reading.length, 9));
+test("a long reason is cut after a whole sentence", () => {
+  const d = new Desk(); d.attach({ ...river.answer(d.plan), summary: "My water was measured at 0.1 mg/L. ".repeat(30) }); assert.ok(d.answer.summary.length <= 361); assert.match(d.answer.summary, /mg\/L\.$/); });
