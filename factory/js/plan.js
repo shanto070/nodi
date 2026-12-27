@@ -10,6 +10,13 @@ export function planCode({ litres_per_day, bod_mg_per_litre, months }) {
   return h.toString(36).padStart(7, "0");
 }
 
+/** Cuts a long text after a whole sentence. */
+const whole = (text, max) => {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max), end = Math.max(...[". ", "; "].map((e) => cut.lastIndexOf(e)));
+  return end > 0 ? cut.slice(0, end) + "." : cut.slice(0, cut.lastIndexOf(" ")) + "…";
+};
+
 export class Desk {
   constructor() { this.plan = { litres_per_day: 400000, bod_mg_per_litre: 45, months: MONTHS.map((_, i) => i + 1) }; this.answer = null; this.filed = []; this.version = 1; }
 
@@ -32,7 +39,7 @@ export class Desk {
     if (!parts) return { ok: false, reason: "That is not an answer number from the river. Ask the river about this plan first." };
     if (parts[2] !== planCode(this.plan)) return { ok: false, reason: "That answer is about a different plan. Ask the river about the plan as it is now." };
     if (!VERDICTS[verdict]) return { ok: false, reason: "The verdict must be object, measure_first or no_objection_on_oxygen." };
-    this.answer = { answer_id, verdict, says: VERDICTS[verdict], summary: String(summary || "").slice(0, 600) }; this.version += 1;
+    this.answer = { answer_id, verdict, says: VERDICTS[verdict], summary: whole(String(summary || ""), 360) }; this.version += 1;
     return { ok: true, ...this.state() };
   }
 
